@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Davi!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #E6C972;
+    --night2: #0000ff;
+    --gold: #f4c95d;
+    --gold-deep: #d9a628;
+    --cream: #fff3d6;
+    --link-green: #2d5a3d;
+    --link-gold: #c9a227;
+    --sans-blue: #4fc3dc;
+    --sans-white: #e8e8e8;
+    --mewtwo: #a78bda;
+    --mewtwo-deep: #6f4fa8;
+    --greninja-navy: #1e3a5f;
+    --greninja-red: #d63447;
+    --alienx-gold: #ffd700;
+    --alienx-black: #0a0a12;
+    --xlr8-green: #39ff14;
+    --xlr8-black: #111;
+    --text: #f5f0ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(167,139,218,0.15), transparent 40%),
+      radial-gradient(circle at 80% 75%, rgba(79,195,220,0.12), transparent 40%),
+      linear-gradient(180deg, var(--night) 0%, var(--night2) 100%);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* starfield */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .stars span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.8; }
+  }
+
+  header {
+    text-align: center;
+    padding: 56px 20px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    margin: 0;
+    line-height: 1.05;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--cream) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--text);
+    opacity: 0.75;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stage {
+    position: relative;
+    max-width: 720px;
+    margin: 40px auto 10px;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .ring {
+    position: relative;
+    width: min(560px, 92vw);
+    aspect-ratio: 1;
+  }
+
+  .candle {
+    position: absolute;
+    width: 130px;
+    transform: translate(-50%, -50%);
+    left: var(--x);
+    top: var(--y);
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .candle-flag {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .candle.lit .candle-flag {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.15), 0 0 26px var(--glow), 0 8px 18px rgba(0,0,0,0.4);
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  .candle:not(.lit) .candle-flag {
+    filter: grayscale(0.75) brightness(0.6);
+  }
+
+  .cake-flames {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cake-flame {
+    position: absolute;
+    width: 10px;
+    height: 15px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: linear-gradient(180deg, #fff3b0 0%, #ffb347 25%, #ff5a36 58%, #d62500 100%);
+    opacity: 0;
+    transform: translate(-50%, -100%);
+    transition: opacity 0.25s ease;
+    animation: flicker 1.2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255,120,50,0.75);
+    z-index: 3;
+  }
+  .cake-flame.visible { opacity: 1; }
+
+  @keyframes flicker {
+    0%, 100% { transform: translate(-50%, -100%) scale(1) rotate(-2deg); }
+    50% { transform: translate(-50%, -100%) scale(1.12) rotate(2deg); }
+  }
+
+  .candle-photo {
+    width: 88px;
+    height: 88px;
+    border-radius: 0;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0 auto;
+  }
+
+  .candle-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    image-rendering: auto;
+    filter: saturate(1.15) contrast(1.05);
+    background: transparent;
+  }
+
+  .candle-photo span {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    font-weight: 700;
+  }
+
+  .candle-name {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    opacity: 0.9;
+  }
+
+  /* cake in center */
+  .cake-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+  }
+
+  .cake-svg { width: min(200px, 40vw); display: block; }
+
+  .hint {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--gold);
+    opacity: 0.75;
+    max-width: 150px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin: 44px 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  button.blow {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--night);
+    background: linear-gradient(135deg, var(--gold), var(--cream));
+    border: none;
+    padding: 14px 34px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(244,201,93,0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button.blow:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(244,201,93,0.35); }
+  button.blow:active { transform: translateY(0); }
+  button.blow:focus-visible { outline: 3px solid var(--sans-blue); outline-offset: 3px; }
+
+  .message {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+    min-height: 60px;
+    font-size: 15.5px;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .message.show { opacity: 0.9; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0.35;
+    position: relative;
+    z-index: 2;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    top: -10px;
+    width: 9px;
+    height: 14px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(600deg); opacity: 0.9; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stars span, .flame, .candle.lit .candle-flag { animation: none !important; }
+  }
+
+  @media (max-width: 480px) {
+    .candle { width: 100px; }
+    .candle-flag { width: 72px; height: 72px; border-radius: 50%; }
+    .candle-photo { width: 66px; height: 66px; border-radius: 50%; }
+    .candle-name { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <h1>Feliz Aniversário,<br>Davi! 🎉</h1>
+
+</header>
+
+<div class="stage">
+  <div class="ring" id="ring">
+    <div class="cake-wrap">
+      <div class="cake-flames" id="cakeFlames"></div>
+      <svg class="cake-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="178" rx="70" ry="12" fill="#000" opacity="0.25"/>
+        <rect x="35" y="128" width="130" height="48" rx="10" fill="#7a4b8a"/>
+        <rect x="35" y="128" width="130" height="10" fill="#946ba4"/>
+        <rect x="50" y="86" width="100" height="46" rx="9" fill="#a8579c"/>
+        <rect x="50" y="86" width="100" height="9" fill="#c07ab4"/>
+        <rect x="65" y="48" width="70" height="42" rx="8" fill="#c9a227" opacity="0.95"/>
+        <rect x="65" y="48" width="70" height="8" fill="#f4c95d"/>
+        <path d="M35 128 Q50 118 65 128 Q80 118 95 128 Q110 118 125 128 Q140 118 155 128 Q160 128 165 128" stroke="#fff3d6" stroke-width="4" fill="none" opacity="0.8"/>
+        <path d="M50 86 Q62 78 74 86 Q86 78 98 86 Q110 78 122 86 Q134 78 146 86" stroke="#fff3d6" stroke-width="3.5" fill="none" opacity="0.85"/>
+        <circle cx="55" cy="150" r="4" fill="#fff3d6"/>
+        <circle cx="80" cy="155" r="4" fill="#f4c95d"/>
+        <circle cx="120" cy="150" r="4" fill="#fff3d6"/>
+        <circle cx="145" cy="155" r="4" fill="#f4c95d"/>
+      </svg>
+      <div class="hint" id="hint">0 de 6 velas acesas</div>
+    </div>
+    <!-- candles positioned via JS -->
+  </div>
+</div>
+
+<div class="actions">
+  <button class="blow" id="blowBtn">Soprar as velas 💨</button>
+</div>
+
+<div class="message" id="message"></div>
+
+
+<script>
+const characters = [
+  { name: "Link", flag: "linear-gradient(135deg,#2d5a3d,#c9a227)", glow: "#c9a227", photo: "link.png" },
+  { name: "Sans", flag: "linear-gradient(135deg,#12324a,#4fc3dc)", glow: "#4fc3dc", photo: "sans.png" },
+  { name: "Mewtwo", flag: "linear-gradient(135deg,#6f4fa8,#a78bda)", glow: "#a78bda", photo: "mewtwo.png" },
+  { name: "Greninja", flag: "linear-gradient(135deg,#1e3a5f,#d63447)", glow: "#5ba3d0", photo: "gren.png" },
+  { name: "Alien X", flag: "radial-gradient(circle,#2a2a45,#0a0a12)", glow: "#ffd700", photo: "alienx.webp" },
+  { name: "XLR8", flag: "linear-gradient(135deg,#111,#1c3d1c)", glow: "#39ff14", photo: "xlr8.png" },
+];
+
+// Posições das chamas, extraídas das marcações vermelhas na foto do bolo
+const flamePositions = [
+  { x: 35.3, y: 20.5 },
+  { x: 65.3, y: 20.5 },
+  { x: 29.4, y: 39.0 },
+  { x: 71.7, y: 38.1 },
+  { x: 21.0, y: 56.3 },
+  { x: 77.2, y: 58.4 },
+];
+
+const ring = document.getElementById('ring');
+const cakeFlames = document.getElementById('cakeFlames');
+const radius = 42; // percent
+const center = 50;
+
+flamePositions.forEach(pos => {
+  const flame = document.createElement('span');
+  flame.className = 'cake-flame';
+  flame.style.left = pos.x + '%';
+  flame.style.top = pos.y + '%';
+  cakeFlames.appendChild(flame);
+});
+
+characters.forEach((c, i) => {
+  const angle = (i / characters.length) * 2 * Math.PI - Math.PI / 2;
+  const x = center + radius * Math.cos(angle);
+  const y = center + radius * Math.sin(angle);
+
+  const el = document.createElement('div');
+  el.className = 'candle';
+  el.style.setProperty('--x', x + '%');
+  el.style.setProperty('--y', y + '%');
+  el.style.setProperty('--flag-bg', 'linear-gradient(135deg, rgba(35,24,60,0.95), rgba(15,15,25,0.9))');
+  el.style.setProperty('--glow', c.glow);
+
+  const photoContent = c.photo
+    ? `<img src="${c.photo}" alt="${c.name}" />`
+    : `<span>Foto</span>`;
+
+  el.innerHTML = `
+    <div class="candle-flag">
+      <div class="candle-photo">${photoContent}</div>
+    </div>
+    <div class="candle-name">${c.name}</div>
+  `;
+  el.addEventListener('click', () => {
+    el.classList.toggle('lit');
+    updateHint();
+    updateFlames();
+  });
+  ring.appendChild(el);
+});
+
+function updateHint() {
+  const lit = document.querySelectorAll('.candle.lit').length;
+  document.getElementById('hint').textContent = `${lit} de 6 velinhas acesas`;
+}
+
+function updateFlames() {
+  const lit = Array.from(document.querySelectorAll('.candle.lit'));
+  const flames = Array.from(document.querySelectorAll('.cake-flame'));
+  flames.forEach((flame, index) => {
+    flame.classList.toggle('visible', index < lit.length);
+  });
+}
+
+// stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.animationDelay = (Math.random() * 3) + 's';
+  starsEl.appendChild(s);
+}
+
+// blow candles + confetti
+const blowBtn = document.getElementById('blowBtn');
+const messageEl = document.getElementById('message');
+const messages = [ "Parabéns Davi! 🎉" ];
+
+blowBtn.addEventListener('click', () => {
+  document.querySelectorAll('.candle').forEach(c => c.classList.remove('lit'));
+  updateHint();
+  updateFlames();
+  burstConfetti();
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  messageEl.textContent = msg;
+  messageEl.classList.add('show');
+});
+
+const confettiColors = ['#f4c95d', '#a78bda', '#4fc3dc', '#d63447', '#39ff14', '#c9a227'];
+
+function burstConfetti() {
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    piece.style.opacity = 0.85 + Math.random() * 0.15;
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 4200);
+  }
+}
+</script>
+
+</body>
+</html>
